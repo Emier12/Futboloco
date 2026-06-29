@@ -1,0 +1,1 @@
+# Mantiene la carpeta de caché en git. Los .json de caché se ignoran (ver .gitignore).

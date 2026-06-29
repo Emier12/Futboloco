@@ -1,0 +1,3 @@
+# Deja aquí tus imágenes (png, jpg, webp, avif, svg).
+# Se referencian en el código como /images/<nombre-del-archivo>
+# Ejemplo: public/images/champions-bg.jpg  ->  /images/champions-bg.jpg

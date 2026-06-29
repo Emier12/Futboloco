@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* Color de acento como triplete RGB (lo cambia el tema por competición). */
+  --accent: 0 212 255;
+  --accent-soft: 51 221 255;
+  --accent-dim: 10 126 150;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-base text-ink antialiased;
+    background-image: radial-gradient(
+      70% 50% at 50% -10%,
+      rgb(var(--accent) / 0.08) 0%,
+      rgba(10, 14, 26, 0) 70%
+    );
+    background-attachment: fixed;
+    transition: background-image 0.5s ease;
+  }
+  /* Scrollbar oscura */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0e1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #26324f;
+    border-radius: 8px;
+    border: 2px solid #0a0e1a;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #33415f;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.25);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-line bg-surface shadow-panel;
+  }
+  .panel-2 {
+    @apply rounded-xl border border-line/70 bg-surface-2;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted;
+  }
+  .stat-num {
+    @apply font-display tabular-nums;
+  }
+  .text-gradient-accent {
+    @apply bg-gradient-to-r from-accent to-win bg-clip-text text-transparent;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-line bg-base/60 px-4 py-3 text-ink placeholder:text-faint outline-none transition focus:border-accent/60 focus:shadow-glow;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 font-display font-semibold tracking-wide text-base transition hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface-2 px-4 py-2.5 font-medium text-ink transition hover:border-accent/50 hover:text-accent;
+  }
+}
+
+/* Skeleton shimmer */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #1b2540;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
